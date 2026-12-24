@@ -160,7 +160,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             val finalName = cleanName.ifBlank { prettyId.substringBefore("-") }
             val keyPair = CryptoEngine.generateKeyPair()
             val avatarB64 = avatarUri?.let {
-                AvatarUtils.uriToCompactBase64(getApplication(), it)
+                AvatarUtils.uriToCompactBase64(getApplication<Application>(), it)
             }
 
             val permanentId = UserIdentity(
@@ -184,7 +184,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun setProfilePicture(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
-            val b64 = AvatarUtils.uriToCompactBase64(getApplication(), uri)
+            val b64 = AvatarUtils.uriToCompactBase64(getApplication<Application>(), uri)
             if (b64 == null) {
                 showBanner("Photo load nahi ho paayi — doosri photo try karein")
                 return@launch
